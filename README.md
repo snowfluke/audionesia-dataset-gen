@@ -103,7 +103,7 @@ audionesia-dataset-gen/
 └── .claude/skills/              # solidjs-2 and kumo-design skills for agents
 ```
 
-Stack: SolidJS 2.0 (release candidate, pinned), Vite 8, Tailwind CSS 4 with Cloudflare Kumo tokens, `idb`, `zod`, `fflate`, `indo-g2p`, `@huggingface/transformers` (ASR only); Bun, oxlint, oxfmt, lefthook.
+Stack: SolidJS 2.0 (release candidate, pinned), Vite 8, Tailwind CSS 4 with Cloudflare Kumo tokens, `idb`, `zod`, `fflate`, `indo-g2p`, `@huggingface/transformers` (ASR only); Bun (also linter, formatter and type checker), lefthook.
 
 ## Documentation
 

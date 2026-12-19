@@ -97,7 +97,7 @@ Name the terminal states.
 | Phonemes   | `indo-g2p` ^0.2.1 (full entry) inside a Web Worker; pool pre-phonemized offline               |
 | Export     | File System Access API (prunes stale WAVs), `fflate` ZIP fallback                             |
 | ASR check  | `@huggingface/transformers` 4.2 Whisper in a worker, loaded on first use only                 |
-| Quality    | `oxlint` 1.80 (+ vendored anti-slop, `eslint-plugin-solid` v2 rules), `oxfmt` 0.65, lefthook  |
+| Quality    | `bun lint` (+ vendored anti-slop, `eslint-plugin-solid` v2 rules), `bun fmt`, lefthook        |
 | Smoke      | Playwright driving system Google Chrome with a fake microphone                                |
 
 **Repository layout:**
@@ -163,7 +163,7 @@ Single developer. Work lands on `main` through feature branches and PRs; there i
 
 ### File size: MAX 300 lines
 
-- Enforced by oxlint `max-lines`. Split proactively at 250.
+- Enforced by `bun lint` `max-lines`. Split proactively at 250.
 - Split into sibling files in the same folder (`record.store.ts` -> `record.store.ts` + `record.batch.ts`). No `utils` buckets.
 
 ### Layering
@@ -206,7 +206,7 @@ Parse with Zod: dropped or pasted files (`lib/corpus/import.ts` + `filter.ts`), 
 | `bun test`                        | `jest`, `vitest`         |
 | `bun scripts/corpus/<x>.ts`       | `node`, `ts-node`        |
 | `Bun.file`, `Bun.write`, `Bun.$`  | `node:fs`, `execa`       |
-| `oxlint`, `oxfmt`                 | ESLint, Prettier         |
+| `bun lint`, `bun fmt`             | ESLint, Prettier         |
 | Vite dev server (`bun run dev`)   | `Bun.serve` HTML imports |
 
 ## Verification Gate
@@ -214,9 +214,9 @@ Parse with Zod: dropped or pasted files (`lib/corpus/import.ts` + `filter.ts`), 
 Run before marking any task complete:
 
 ```bash
-bun run type-check      # tsc on src, then scripts + tests
-bun run lint            # oxlint src tests scripts
-bun run fmt             # oxfmt --check
+bun run type-check      # bun check on src, then scripts + tests
+bun run lint            # bun lint src tests scripts
+bun run fmt             # bun fmt --check
 bun test
 bun run build
 bun run complete-check  # all five
@@ -288,7 +288,7 @@ Identifiers English. UI copy Bahasa Indonesia, in view files. Thrown `Error` mes
 ## Git
 
 - Conventional Commits, subject 80 chars max, imperative, no `Co-Authored-By`, no `@` mentions. The `commit-msg` hook enforces format and length.
-- Pre-commit (lefthook): `oxfmt` on staged files (restaged), `oxlint` on staged `.ts/.tsx`, `bun run type-check`.
+- Pre-commit (lefthook): `bun fmt` on staged files (restaged), `bun lint` on staged `.ts/.tsx`, `bun run type-check`.
 - `main` is protected; CI (`.github/workflows/ci.yml`) runs fmt, lint, type-check, test, build, and an OSV scan. `pages.yml` deploys `dist/` on push to `main` with `BASE_PATH=/<repo>/`.
 
 ## Absolute Prohibitions

@@ -14,9 +14,9 @@ Audionesia is a static SolidJS 2.0 web app. It builds an Indonesian text-to-spee
 Verification gate, run before any task is marked complete:
 
 ```bash
-bun run type-check   # tsc on src, then on scripts + tests
-bun run lint         # oxlint with anti-slop and eslint-plugin-solid
-bun run fmt          # oxfmt --check
+bun run type-check   # bun check on src, then on scripts + tests
+bun run lint         # bun lint with anti-slop and eslint-plugin-solid
+bun run fmt          # bun fmt --check
 bun test
 bun run build        # vite build to dist/
 bun run complete-check   # all of the above
@@ -327,8 +327,8 @@ All code identifiers are English. UI labels are Bahasa Indonesia string literals
 
 ## 9. Code Formatting
 
-- Formatter: `oxfmt` (`.oxfmtrc.json`) **(enforced)**.
-- Linter: `oxlint` (`.oxlintrc.json`) with the vendored `anti-slop` rules and `eslint-plugin-solid` **(enforced)**.
+- Formatter: `bun fmt` (`.oxfmtrc.json`) **(enforced)**.
+- Linter: `bun lint` (`.oxlintrc.json`) with the vendored `anti-slop` rules and `eslint-plugin-solid` **(enforced)**.
 - Pre-commit hook (`lefthook.yml`) runs both on staged files **(enforced)**.
 - Files over 300 lines fail lint **(enforced)**. Split at 250.
 - `tools/oxlint/anti-slop/` is vendored byte-for-byte from upstream. Update it by copying, never by editing.
