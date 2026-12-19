@@ -26,7 +26,7 @@ Type imports: `import type { JSX, ComponentProps } from "@solidjs/web"` for DOM-
 | `Record<K, string>` flagged as open dictionary | anti-slop `no-known-value-widening` | `{ ... } as const satisfies Record<K, string>` and iterate a const key array |
 | `Object.keys(x) as K[]` flagged | `require-safety-comment-for-type-assertion` | Export a `readonly K[]` constant and iterate that |
 
-## eslint-plugin-solid v2 under oxlint
+## eslint-plugin-solid v2 under bun lint
 
 `.oxlintrc.json` sets `"settings": { "solid": { "version": 2 } }` and enables:
 
