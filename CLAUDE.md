@@ -87,7 +87,7 @@ Name the terminal states.
 
 | Layer      | Tech                                                                                          |
 | ---------- | --------------------------------------------------------------------------------------------- |
-| Runtime    | Bun 1.4 (tooling, scripts, tests)                                                             |
+| Runtime    | Bun 1.5 (tooling, scripts, tests)                                                             |
 | Language   | TypeScript 7.0.2, strict, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`            |
 | Framework  | `solid-js` 2.0.0-rc.3 + `@solidjs/web` 2.0.0-rc.3 (release candidate, pinned exact)           |
 | Bundler    | Vite 8.2.2 + `@solidjs/vite-plugin` 3.0.0-next.34, workers as ES modules                      |

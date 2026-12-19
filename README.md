@@ -31,7 +31,7 @@ Scripts are built by a greedy set cover over the pool's coverage units, so the r
 
 ## Quickstart
 
-Prerequisites: [Bun](https://bun.sh) 1.4 or newer. Google Chrome only for `bun run smoke` and `bun run banner`.
+Prerequisites: [Bun](https://bun.sh) 1.5 or newer. Google Chrome only for `bun run smoke` and `bun run banner`.
 
 ```bash
 git clone git@github.com:snowfluke/audionesia-dataset-gen.git
